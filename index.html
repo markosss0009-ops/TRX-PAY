@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090909" />
+  <title>TRX PAY — Gaming Wallet</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TRX PAY home"><span class="brand-mark">T</span><span>TRX <b>PAY</b><small>GAMING WALLET</small></span></a>
+      <div class="top-actions"><span id="session-label" class="session-label">Guest</span><button id="logout-btn" class="text-btn hidden">Log out</button></div>
+    </header>
+
+    <main>
+      <section id="auth-view" class="auth-wrap">
+        <div class="auth-card">
+          <div class="eyebrow">WELCOME TO THE ARENA</div>
+          <h1>Play. Compete.<br><span>Level up.</span></h1>
+          <p class="muted">Your gaming hub, powered by demo coins.</p>
+          <div class="tabs"><button class="tab active" data-tab="login">Login</button><button class="tab" data-tab="register">Create account</button></div>
+          <form id="auth-form">
+            <label>Username<input id="auth-username" autocomplete="username" minlength="3" maxlength="20" required placeholder="Enter username" /></label>
+            <label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="4" required placeholder="Enter password" /></label>
+            <button class="primary-btn full" type="submit" id="auth-submit">Login</button>
+            <p id="auth-message" class="form-message" role="status"></p>
+          </form>
+          <div class="demo-note">Demo admin: <b>admin</b> / <b>trxpay123</b></div>
+        </div>
+        <div class="auth-side"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="side-content"><span class="pill">✦ PREMIUM GAMING EXPERIENCE</span><h2>Every match<br>starts here.</h2><p>Track your demo balance, explore games and keep your activity in one place.</p></div></div>
+      </section>
+
+      <section id="user-view" class="hidden">
+        <div class="welcome-row"><div><div class="eyebrow">PLAYER DASHBOARD</div><h1>Welcome back, <span id="welcome-name">Player</span></h1><p class="muted">Your next level starts today.</p></div><span class="status-pill">● ACCOUNT ACTIVE</span></div>
+        <div class="balance-card">
+          <div class="balance-top"><span>DEMO WALLET BALANCE</span><span class="coin-icon">✦</span></div>
+          <div class="balance-amount"><strong id="user-balance">0</strong><small>COINS</small></div>
+          <div class="balance-bottom"><span>Virtual coins · No cash value</span><span>TRX PAY</span></div>
+        </div>
+        <div class="quick-actions">
+          <button class="action-card" id="show-add"><span class="action-icon">＋</span><b>Add demo coins</b><small>Request virtual coins</small></button>
+          <button class="action-card" id="show-transfer"><span class="action-icon">⇄</span><b>Transfer coins</b><small>Send to a player</small></button>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">EXPLORE</div><h2>Gaming zone</h2></div><span class="muted small">COMING SOON</span></div>
+        <div class="game-grid"><article class="game-card"><span class="game-symbol">⚔</span><div><b>Battle Arena</b><small>Competitive matches</small></div><span class="coming">SOON</span></article><article class="game-card"><span class="game-symbol">🏆</span><div><b>Tournaments</b><small>Challenge players</small></div><span class="coming">SOON</span></article></div>
+        <div class="section-heading"><div><div class="eyebrow">RECENT ACTIVITY</div><h2>Transactions</h2></div></div>
+        <div id="user-transactions" class="transactions empty-state">No transactions yet.</div>
+      </section>
+
+      <section id="admin-view" class="hidden">
+        <div class="welcome-row"><div><div class="eyebrow">CONTROL CENTER</div><h1>Admin <span>dashboard</span></h1><p class="muted">Manage demo accounts and virtual coins.</p></div><span class="status-pill">● ADMIN</span></div>
+        <div class="stats-grid"><div class="stat-card"><small>REGISTERED USERS</small><strong id="stat-users">0</strong></div><div class="stat-card"><small>TOTAL DEMO COINS</small><strong id="stat-coins">0</strong></div><div class="stat-card"><small>TRANSACTIONS</small><strong id="stat-transactions">0</strong></div></div>
+        <div class="section-heading"><div><div class="eyebrow">PLAYER ACCOUNTS</div><h2>Manage users</h2></div></div>
+        <div id="admin-users" class="admin-users"></div>
+        <div class="section-heading"><div><div class="eyebrow">SYSTEM ACTIVITY</div><h2>All transactions</h2></div></div>
+        <div id="admin-transactions" class="transactions empty-state">No transactions yet.</div>
+      </section>
+    </main>
+
+    <nav id="bottom-nav" class="bottom-nav hidden"><button class="nav-item active" data-page="home"><span>⌂</span>Home</button><button class="nav-item" data-page="activity"><span>↻</span>Activity</button><button class="nav-item" data-page="profile"><span>♙</span>Profile</button></nav>
+  </div>
+
+  <dialog id="action-dialog">
+    <form method="dialog" class="dialog-card" id="action-form">
+      <button class="close-btn" value="cancel" aria-label="Close">×</button>
+      <div class="eyebrow" id="dialog-eyebrow">WALLET</div><h2 id="dialog-title">Add demo coins</h2><p class="muted" id="dialog-description">Choose an amount.</p>
+      <div id="amount-field"><label>Coin amount<input id="coin-amount" type="number" min="1" max="10000" step="1" placeholder="e.g. 500" /></label></div>
+      <div id="recipient-field" class="hidden"><label>Recipient username<input id="recipient-name" placeholder="Enter exact username" /></label></div>
+      <p id="dialog-message" class="form-message"></p>
+      <button class="primary-btn full" id="dialog-submit" type="button">Continue</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
